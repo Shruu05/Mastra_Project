@@ -1,0 +1,29 @@
+{
+  "scripts": {
+    "dev": "tsx watch src/mastra/server.ts",
+    "start": "tsx src/mastra/server.ts",
+    "ingest": "tsx src/mastra/workflows/ingest.ts",
+    "build": "tsc",
+    "type-check": "tsc --noEmit"
+  },
+  
+  "dependencies": {
+    "@ai-sdk/openai": "latest",
+    "@mastra/core": "latest",
+    "@mastra/pg": "latest",
+    "@mastra/rag": "latest",
+    "@types/pdf-parse": "^1.1.5",
+    "ai": "^5.0.47",
+    "dotenv": "latest",
+    "express": "latest",
+    "openai": "^5.21.0",
+    "pdf-parse": "^1.1.1",
+    "zod": "^4.1.9"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.3",
+    "@types/node": "latest",
+    "tsx": "^4.20.5",
+    "typescript": "^5.9.2"
+  }
+}
