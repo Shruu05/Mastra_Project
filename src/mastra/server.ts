@@ -37,7 +37,7 @@ app.post("/chat", async (req, res) => {
       return res.status(400).json({ error: "Message is required" });
     }
 
-    console.log("📨 Received message:", message);
+    console.log(" Received message:", message);
 
     // Set up server-sent events
     res.writeHead(200, {
@@ -57,7 +57,7 @@ app.post("/chat", async (req, res) => {
     res.write(`data: ${JSON.stringify({ type: 'end' })}\n\n`);
     res.end();
   } catch (error) {
-    console.error("❌ Chat error:", error);
+    console.error(" Chat error:", error);
     res.write(`data: ${JSON.stringify({ 
       type: 'error', 
       error: 'Failed to process message' 
@@ -75,7 +75,7 @@ app.post("/chat-sync", async (req, res) => {
       return res.status(400).json({ error: "Message is required" });
     }
 
-    console.log("📨 Received sync message:", message);
+    console.log(" Received sync message:", message);
 
     const response = await buffettAgent.generate([
       { role: "user", content: message }
@@ -88,7 +88,7 @@ app.post("/chat-sync", async (req, res) => {
       timestamp: new Date().toISOString()
     });
   } catch (error) {
-    console.error("❌ Sync chat error:", error);
+    console.error(" Sync chat error:", error);
     res.status(500).json({ 
       error: "Failed to process message",
       details: error instanceof Error ? error.message : "Unknown error"

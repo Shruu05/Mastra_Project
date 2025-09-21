@@ -132,7 +132,7 @@ async function ingest() {
             }
           };
         } catch (error) {
-          console.error(`❌ Error creating embedding for chunk ${globalIndex} of ${file}:`, error);
+          console.error(` Error creating embedding for chunk ${globalIndex} of ${file}:`, error);
           return null;
         }
       });
@@ -153,7 +153,7 @@ async function ingest() {
     }
 
     if (embeddings.length === 0) {
-      console.log(`⚠️  No embeddings created for ${file}, skipping...`);
+      console.log(`  No embeddings created for ${file}, skipping...`);
       continue;
     }
 
@@ -164,29 +164,29 @@ async function ingest() {
         vectors: embeddings,
         metadata: metadata,
       });
-      console.log(`✅ Ingested ${file} (${embeddings.length}/${chunks.length} chunks successfully processed)`);
+      console.log(` Ingested ${file} (${embeddings.length}/${chunks.length} chunks successfully processed)`);
     } catch (error) {
-      console.error(`❌ Error upserting ${file}:`, error);
+      console.error(` Error upserting ${file}:`, error);
       continue;
     }
   }
 
-  console.log("🎉 All letters ingested successfully!");
+  console.log(" All letters ingested successfully!");
 }
 
 // Add error handling for the main function
 ingest()
   .then(() => {
-    console.log("✅ Ingestion completed successfully!");
+    console.log(" Ingestion completed successfully!");
     process.exit(0);
   })
   .catch((error) => {
-    console.error("❌ Ingestion failed:", error);
+    console.error(" Ingestion failed:", error);
     if (error.message.includes('DATABASE_URL')) {
-      console.log("💡 Make sure your .env file has DATABASE_URL set");
+      console.log("Make sure your .env file has DATABASE_URL set");
     }
     if (error.message.includes('OPENAI_API_KEY')) {
-      console.log("💡 Make sure your .env file has OPENAI_API_KEY set");
+      console.log(" Make sure your .env file has OPENAI_API_KEY set");
     }
     process.exit(1);
   });
